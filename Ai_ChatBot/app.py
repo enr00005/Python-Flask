@@ -28,7 +28,7 @@ def get_response(user_input):
 
     chat_history_ids = model.generate(
         bot_input_ids,
-        attention_mask=attention_mask,   # ✅ FIXED
+        attention_mask=attention_mask,   #FIXED
         max_length=1000,
         pad_token_id=tokenizer.eos_token_id,
         do_sample=True,
@@ -57,7 +57,7 @@ def chat():
         reply = get_response(user_input)
     except Exception as e:
         print(e)
-        reply = "⚠️ Error generating response"
+        reply = "Error generating response"
 
     return jsonify({"reply": reply})
 
